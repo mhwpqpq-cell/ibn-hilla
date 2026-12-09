@@ -1,1414 +1,875 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ابن منطقتك - دليل الحرفيين في الحلة</title>
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #f59e0b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --whatsapp: #25d366;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding-bottom: 85px;
-      line-height: 1.5;
-    }
-
-    /* Header */
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: white;
-      padding: 18px 16px 22px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .app-title h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .app-title p {
-      font-size: 0.78rem;
-      opacity: 0.9;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: white;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .icon-btn.active-admin {
-      background: var(--accent);
-      color: #000;
-      border-color: var(--accent);
-    }
-
-    .add-pro-btn {
-      background: white;
-      color: var(--primary-dark);
-      border: none;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-
-    /* Search Bar */
-    .search-box {
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 11px 40px 11px 14px;
-      border-radius: 14px;
-      border: none;
-      font-size: 0.92rem;
-      background: white;
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      outline: none;
-    }
-
-    .search-box span {
-      position: absolute;
-      right: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    /* Container */
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px 14px 0;
-    }
-
-    /* Filters */
-    .filters-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-
-    .filter-select {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: white;
-      font-size: 0.85rem;
-      color: var(--text);
-      outline: none;
-    }
-
-    .avail-toggle {
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: white;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .avail-toggle.active {
-      background: #dcfce7;
-      border-color: var(--success);
-      color: #166534;
-    }
-
-    /* Categories Horizontal Scroll */
-    .categories {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-
-    .categories::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-chip {
-      background: white;
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .cat-chip.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    /* Status Banner */
-    .sync-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      padding: 0 4px;
-    }
-
-    .sync-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      margin-left: 5px;
-    }
-
-    /* Pro Cards */
-    .pro-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .pro-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 15px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      position: relative;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .pro-info h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge-cat {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 8px;
-      margin-top: 4px;
-    }
-
-    .status-pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: 0.2s;
-    }
-
-    .status-available {
-      background: #dcfce7;
-      color: #166534;
-      border-color: #bbf7d0;
-    }
-
-    .status-busy {
-      background: #fee2e2;
-      color: #991b1b;
-      border-color: #fecaca;
-    }
-
-    .pro-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 10px;
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .pro-meta span {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .pro-desc {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      color: #334155;
-      background: #f8fafc;
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn {
-      padding: 9px 10px;
-      border-radius: 11px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .btn-call {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-wa {
-      background: var(--whatsapp);
-      color: white;
-    }
-
-    .btn-more {
-      background: #f1f5f9;
-      color: var(--text);
-      padding: 9px 12px;
-    }
-
-    .card-secondary-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.8rem;
-    }
-
-    .link-action {
-      background: none;
-      border: none;
-      color: var(--primary-dark);
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.8rem;
-    }
-
-    .fav-btn {
-      background: none;
-      border: none;
-      font-size: 1.15rem;
-      cursor: pointer;
-    }
-
-    .admin-delete-btn {
-      background: #fee2e2;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 45px 20px;
-      background: white;
-      border-radius: 18px;
-      border: 1px dashed #cbd5e1;
-      margin-top: 10px;
-    }
-
-    .empty-state .emoji {
-      font-size: 2.8rem;
-      margin-bottom: 10px;
-    }
-
-    .empty-state h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .empty-state p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: white;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 10px;
-      z-index: 45;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      position: relative;
-    }
-
-    .nav-item.active {
-      color: var(--primary);
-    }
-
-    .nav-item span.icon {
-      font-size: 1.25rem;
-    }
-
-    .nav-badge {
-      position: absolute;
-      top: -2px;
-      right: -8px;
-      background: var(--danger);
-      color: white;
-      font-size: 0.65rem;
-      padding: 1px 5px;
-      border-radius: 10px;
-    }
-
-    /* Modals */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-      padding: 12px;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: white;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 22px;
-      padding: 20px;
-      max-height: 88vh;
-      overflow-y: auto;
-      animation: slideUp 0.22s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-header h2 {
-      font-size: 1.1rem;
-      font-weight: 800;
-    }
-
-    .close-modal {
-      background: #f1f5f9;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: #1e293b;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.9rem;
-      outline: none;
-      background: #fff;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--primary);
-    }
-
-    .hint-text {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Reviews List */
-    .review-item {
-      background: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .stars-select {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .star-opt {
-      font-size: 1.4rem;
-      cursor: pointer;
-      opacity: 0.35;
-    }
-
-    .star-opt.selected {
-      opacity: 1;
-    }
-
-    /* Booking Card */
-    .booking-card {
-      background: white;
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: white;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      z-index: 200;
-      display: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ابن منطقتك - دليل الحرفيين في الحلة</title>
+    <meta name="theme-color" content="#0f766e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #f0fdfa;
+            --secondary: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 85px; line-height: 1.5; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 18px 16px 22px;
+            border-bottom-left-radius: 22px;
+            border-bottom-right-radius: 22px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .app-title h1 { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+        .app-title p { font-size: 0.8rem; opacity: 0.9; }
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 7px 11px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+        .btn-icon.admin-active { background: var(--secondary); color: #000; border-color: var(--secondary); }
+        
+        /* Search & Filters */
+        .search-box { position: relative; }
+        .search-box input {
+            width: 100%;
+            padding: 11px 40px 11px 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 0.95rem;
+            background: white;
+            color: var(--text);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .search-box span { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+
+        /* Filter Bar */
+        .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none; }
+        .filter-row::-webkit-scrollbar { display: none; }
+        .chip {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            color: var(--text);
+            transition: 0.2s;
+        }
+        .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .chip.avail-chip.active { background: var(--success); border-color: var(--success); }
+
+        .sub-filters { display: flex; gap: 8px; margin-bottom: 14px; }
+        .sub-filters select {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: white;
+            font-size: 0.88rem;
+            color: var(--text);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: 0.2s;
+        }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .worker-info h3 { font-size: 1.08rem; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .verified-badge { color: #0284c7; font-size: 0.95rem; }
+        .worker-meta { font-size: 0.84rem; color: var(--text-muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .badge-cat { background: var(--primary-light); color: var(--primary); padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; }
+        
+        .status-btn {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .status-avail { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+        .status-busy { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+        .worker-desc { font-size: 0.88rem; color: #334155; margin: 10px 0; background: #f8fafc; padding: 8px 10px; border-radius: 8px; }
+        
+        .worker-stats { display: flex; justify-content: space-between; align-items: center; font-size: 0.83rem; padding-top: 8px; border-top: 1px dashed var(--border); margin-bottom: 12px; }
+        .rating-box { color: #d97706; font-weight: 700; }
+        .price-box { color: var(--primary-dark); font-weight: 600; }
+
+        .card-actions { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 7px; }
+        .btn {
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn-call { background: var(--primary); color: white; }
+        .btn-wa { background: #16a34a; color: white; }
+        .btn-book { background: #fef3c7; color: #b45309; }
+        .btn-fav { background: #f1f5f9; color: #64748b; padding: 9px 11px; }
+        .btn-fav.active { background: #ffe4e6; color: #e11d48; }
+        .btn-del { background: #fee2e2; color: var(--danger); width: 100%; margin-top: 8px; }
+
+        /* Developer Footer */
+        .dev-footer {
+            margin-top: 28px;
+            margin-bottom: 15px;
+            padding: 16px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .dev-footer p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 6px; }
+        .dev-footer strong { color: var(--primary-dark); font-size: 0.96rem; }
+        .dev-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: 1px solid #ccfbf1;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            padding: 4px 12px;
+        }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 1.25rem; }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            animation: slideUp 0.2s ease;
+        }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .close-btn { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+        
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: #f8fafc;
+        }
+        .form-hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 3px; }
+
+        .empty-state { text-align: center; padding: 45px 20px; background: white; border-radius: 16px; border: 1px dashed var(--border); margin-top: 10px; }
+        .empty-state h3 { margin: 10px 0 6px; font-size: 1.1rem; }
+        .empty-state p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+        .review-item { background: #f8fafc; padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 0.85rem; }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+    </style>
 </head>
 <body>
 
-  <div id="toast" class="toast"></div>
-
-  <header>
+<header>
     <div class="header-top">
-      <div class="app-title">
-        <h1>🛠️ ابن منطقتك</h1>
-        <p>دليل الحرفيين والصيانة المنزلية في الحلة</p>
-      </div>
-      <div class="header-actions">
-        <button id="adminToggleBtn" class="icon-btn" title="وضع الإدارة" onclick="toggleAdminMode()">🔒</button>
-        <button class="add-pro-btn" onclick="openAddProModal()">+ سجّل كحرفي</button>
-      </div>
+        <div class="app-title">
+            <h1>🛠️ ابن منطقتك</h1>
+            <p>دليل الحرفيين والصيانة المنزلية - الحلة</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-icon" id="adminBtn" onclick="toggleAdmin()" title="وضع الإدارة">🔒</button>
+            <button class="btn-icon" onclick="openModal('registerModal')">+ سجّل كحرفي</button>
+        </div>
     </div>
     <div class="search-box">
-      <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="ابحث عن حرفي، مهنة (سبلت، ستلايت، كهرباء)..." oninput="renderPros()" />
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث عن مهنة، اسم حرفي، أو حي..." oninput="renderWorkers()">
     </div>
-  </header>
+</header>
 
-  <!-- Main Directory Tab -->
-  <main id="tab-home" class="container">
-    <div class="filters-row">
-      <select id="areaFilter" class="filter-select" onchange="renderPros()">
-        <option value="all">📍 كل أحياء الحلة</option>
-      </select>
-      <button id="availFilterBtn" class="avail-toggle" onclick="toggleAvailFilter()">
-        🟢 المتاحون الآن
-      </button>
+<div class="container">
+    <!-- TAB 1: HOME / DIRECTORY -->
+    <div id="tab-home" class="tab-section active">
+        <div class="filter-row" id="categoryChips">
+            <button class="chip active" onclick="setCategory('الكل', this)">الكل</button>
+            <button class="chip avail-chip" id="availFilterBtn" onclick="toggleAvailFilter(this)">🟢 المتاحون الآن</button>
+            <button class="chip" onclick="setCategory('كهربائيات', this)">⚡ كهربائيات</button>
+            <button class="chip" onclick="setCategory('صحيات وسباكة', this)">🚰 صحيات وسباكة</button>
+            <button class="chip" onclick="setCategory('تبريد وتكييف', this)">❄️ تبريد وتكييف</button>
+            <button class="chip" onclick="setCategory('ستلايت وكاميرات', this)">📡 ستلايت وكاميرات</button>
+            <button class="chip" onclick="setCategory('حدادة وألمنيوم', this)">🪟 حدادة وألمنيوم</button>
+            <button class="chip" onclick="setCategory('نجارة وأثاث', this)">🪚 نجارة وأثاث</button>
+            <button class="chip" onclick="setCategory('بناء وصبغ', this)">🎨 بناء وصبغ</button>
+        </div>
+
+        <div class="sub-filters">
+            <select id="areaFilter" onchange="renderWorkers()">
+                <option value="الكل">📍 جميع الأحياء والمناطق</option>
+            </select>
+            <select id="sortFilter" onchange="renderWorkers()">
+                <option value="newest">الأحدث تسجيلاً</option>
+                <option value="rating">الأعلى تقييماً ⭐</option>
+            </select>
+        </div>
+
+        <div id="loadingIndicator" style="text-align:center; padding:20px; color:var(--text-muted); font-size:0.9rem;">
+            جاري تحميل بيانات الحرفيين...
+        </div>
+
+        <div id="workersList"></div>
     </div>
 
-    <div id="categoriesBar" class="categories"></div>
-
-    <div class="sync-bar">
-      <span><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">متصل بالسحابة (تحديث مباشر)</span></span>
-      <span id="resultsCount">0 حرفي</span>
+    <!-- TAB 2: FAVORITES -->
+    <div id="tab-favs" class="tab-section">
+        <h2 style="font-size:1.1rem; margin-bottom:12px;">❤️ الحرفيون المحفوظون في المفضلة</h2>
+        <div id="favsList"></div>
     </div>
 
-    <div id="prosList" class="pro-list"></div>
-  </main>
+    <!-- TAB 3: BOOKINGS -->
+    <div id="tab-bookings" class="tab-section">
+        <h2 style="font-size:1.1rem; margin-bottom:12px;">📅 طلبات الصيانة والحجوزات</h2>
+        <div id="bookingsList"></div>
+    </div>
 
-  <!-- Favorites Tab -->
-  <section id="tab-favs" class="container" style="display:none;">
-    <h2 style="font-size:1.1rem; margin-bottom:12px;">❤️ الحرفيون المفضلون لديك</h2>
-    <div id="favsList" class="pro-list"></div>
-  </section>
+    <!-- DEVELOPER CREDIT FOOTER -->
+    <footer class="dev-footer">
+        <p>تطوير وتصميم</p>
+        <strong>المطور محمد الشمري</strong>
+        <br>
+        <a href="tel:07838102943" class="dev-contact" dir="ltr">📞 07838102943</a>
+    </footer>
+</div>
 
-  <!-- Bookings Tab -->
-  <section id="tab-bookings" class="container" style="display:none;">
-    <h2 style="font-size:1.1rem; margin-bottom:12px;">📅 حجوزات الصيانة الخاصة بك</h2>
-    <div id="bookingsList"></div>
-  </section>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
-      <span class="icon">🏠</span>
-      <span>الدليل</span>
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('home', this)">
+        <span class="nav-icon">🏠</span>
+        <span>الدليل</span>
     </button>
-    <button class="nav-item" id="nav-favs" onclick="switchTab('favs')">
-      <span class="icon">❤️</span>
-      <span>المفضلة</span>
+    <button class="nav-item" onclick="switchTab('favs', this)">
+        <span class="nav-icon">❤️</span>
+        <span>المفضلة</span>
     </button>
-    <button class="nav-item" id="nav-bookings" onclick="switchTab('bookings')">
-      <span class="icon">📅</span>
-      <span>طلباتي</span>
-      <span id="bookingBadge" class="nav-badge" style="display:none;">0</span>
+    <button class="nav-item" onclick="switchTab('bookings', this)">
+        <span class="nav-icon">📅</span>
+        <span>طلباتي</span>
     </button>
-  </nav>
+</nav>
 
-  <!-- Modal: Add New Professional -->
-  <div id="addProModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>➕ تسجيل حرفي جديد في المنطقة</h2>
-        <button class="close-modal" onclick="closeModal('addProModal')">✕</button>
-      </div>
-      <form id="addProForm" onsubmit="submitNewPro(event)">
-        <div class="form-group">
-          <label>الاسم واللقب *</label>
-          <input type="text" id="proName" required placeholder="مثال: أبو علي الكهربائي" />
+<!-- MODAL: REGISTER WORKER -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🛠️ تسجيل حرفي جديد</h3>
+            <button class="close-btn" onclick="closeModal('registerModal')">✕</button>
         </div>
-
-        <div class="form-group">
-          <label>المهنة / التخصص *</label>
-          <select id="proCategory" required onchange="handleCategoryChange()">
-            <option value="">-- اختر المهنة --</option>
-            <option value="كهربائيات">كهربائيات</option>
-            <option value="صحيات وسباكة">صحيات وسباكة</option>
-            <option value="تبريد وتكييف">تبريد وتكييف</option>
-            <option value="ستلايت وكاميرات">ستلايت وكاميرات</option>
-            <option value="حدادة وألمنيوم">حدادة وألمنيوم</option>
-            <option value="نجارة وأثاث">نجارة وأثاث</option>
-            <option value="بناء ولبخ وصبغ">بناء ولبخ وصبغ</option>
-            <option value="اخرى">اخرى</option>
-          </select>
-        </div>
-
-        <div class="form-group" id="customCategoryGroup" style="display:none;">
-          <label>اكتب اسم مهنتك *</label>
-          <input type="text" id="customCategoryInput" placeholder="مثال: تصليح غسالات، منظومات طاقة شمسية..." />
-        </div>
-
-        <div class="form-group">
-          <label>رقم الهاتف (يفضل يحتوي واتساب) *</label>
-          <input type="tel" id="proPhone" required placeholder="0780XXXXXXX" />
-        </div>
-
-        <div class="form-group">
-          <label>الحي / المنطقة في الحلة *</label>
-          <input type="text" id="proArea" required placeholder="مثال: حي الجمعية، حي الضباط، حي الحسين..." />
-        </div>
-
-        <div class="form-group">
-          <label>الرمز السري الخاص بك (4 أرقام) *</label>
-          <input type="password" id="proPin" required maxlength="6" inputmode="numeric" placeholder="مثال: 1234" />
-          <div class="hint-text">احفظ هذا الرمز لتتمكن لاحقاً من تغيير حالتك بين (متاح الآن / مشغول) بضغطة زر.</div>
-        </div>
-
-        <div class="form-group">
-          <label>سعر الكشفية التقريبي (دينار عراقي - اختياري)</label>
-          <input type="text" id="proPrice" placeholder="مثال: 10,000 د.ع أو حسب الاتفاق" />
-        </div>
-
-        <div class="form-group">
-          <label>حالة التوفر الحالية</label>
-          <select id="proAvailable">
-            <option value="true">🟢 متاح الآن للعمل</option>
-            <option value="false">🔴 مشغول حالياً</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>نبذة قصيرة عن خبرتك (اختياري)</label>
-          <textarea id="proDesc" rows="2" placeholder="مثال: خبرة 8 سنوات، صيانة فورية داخل الحلة..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-call" style="width:100%; padding:12px; font-size:0.95rem;">
-          ✅ نشر في الدليل للجميع
-        </button>
-      </form>
+        <form onsubmit="registerWorker(event)">
+            <div class="form-group">
+                <label>الاسم واللقب *</label>
+                <input type="text" id="wName" required placeholder="مثال: أبو علي الكهربائي">
+            </div>
+            <div class="form-group">
+                <label>المهنة / التخصص *</label>
+                <select id="wCategory" onchange="toggleCustomCategory()" required>
+                    <option value="كهربائيات">كهربائيات</option>
+                    <option value="صحيات وسباكة">صحيات وسباكة</option>
+                    <option value="تبريد وتكييف">تبريد وتكييف</option>
+                    <option value="ستلايت وكاميرات">ستلايت وكاميرات</option>
+                    <option value="حدادة وألمنيوم">حدادة وألمنيوم</option>
+                    <option value="نجارة وأثاث">نجارة وأثاث</option>
+                    <option value="بناء وصبغ">بناء وصبغ</option>
+                    <option value="اخرى">اخرى</option>
+                </select>
+            </div>
+            <div class="form-group" id="customCategoryGroup" style="display:none;">
+                <label>اكتب اسم المهنة *</label>
+                <input type="text" id="wCustomCategory" placeholder="مثال: تصليح غسالات، طاقة شمسية...">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف (واتساب) *</label>
+                <input type="tel" id="wPhone" required placeholder="078XXXXXXXX" dir="ltr">
+            </div>
+            <div class="form-group">
+                <label>الحي / المنطقة في الحلة *</label>
+                <input type="text" id="wArea" required placeholder="مثال: حي الجمعية، حي الضباط، نادر...">
+            </div>
+            <div class="form-group">
+                <label>تكلفة الكشفية التقريبية (اختياري)</label>
+                <input type="text" id="wPrice" placeholder="مثال: 10,000 دينار أو حسب الاتفاق">
+            </div>
+            <div class="form-group">
+                <label>نبذة عن خبرتك وأعمالك</label>
+                <textarea id="wDesc" rows="2" placeholder="مثال: صيانة وتنظيف جميع أنواع السبلت وتأسيس الكهرباء..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>رمز سري خاص بك (4 أرقام) *</label>
+                <input type="password" id="wPin" required maxlength="6" placeholder="مثال: 1234" dir="ltr">
+                <div class="form-hint">ستستخدم هذا الرمز لتغيير حالتك بين (متاح الآن / مشغول) مستقبلاً.</div>
+            </div>
+            <button type="submit" class="btn btn-call" style="width:100%; padding:12px; font-size:0.95rem;">نشر في الدليل الآن</button>
+        </form>
     </div>
-  </div>
+</div>
 
-  <!-- Modal: Toggle Availability Status -->
-  <div id="statusModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>🔄 تحديث حالة التوفر</h2>
-        <button class="close-modal" onclick="closeModal('statusModal')">✕</button>
-      </div>
-      <p id="statusModalProName" style="font-weight:700; margin-bottom:6px;"></p>
-      <p id="statusModalCurrent" style="font-size:0.85rem; color:var(--muted); margin-bottom:14px;"></p>
-      <form onsubmit="confirmStatusChange(event)">
-        <input type="hidden" id="statusProId" />
-        <div class="form-group">
-          <label>أدخل الرمز السري الخاص بالحرفي (أو رمز الإدارة)</label>
-          <input type="password" id="statusPinInput" required inputmode="numeric" placeholder="أدخل الرمز السري" />
-          <div class="hint-text">إذا سجلت بدون رمز سابقاً، استخدم آخر 4 أرقام من رقم هاتفك.</div>
+<!-- MODAL: WORKER DETAILS & REVIEWS -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content" id="detailsBody"></div>
+</div>
+
+<!-- MODAL: BOOKING -->
+<div class="modal" id="bookModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📅 حجز موعد صيانة</h3>
+            <button class="close-btn" onclick="closeModal('bookModal')">✕</button>
         </div>
-        <button type="submit" class="btn btn-call" style="width:100%; padding:12px;">
-          تبديل الحالة الآن
-        </button>
-      </form>
+        <form onsubmit="submitBooking(event)">
+            <input type="hidden" id="bookWorkerId">
+            <div class="form-group">
+                <label>اسمك الكريم *</label>
+                <input type="text" id="bCustomerName" required placeholder="أدخل اسمك">
+            </div>
+            <div class="form-group">
+                <label>رقم هاتفك *</label>
+                <input type="tel" id="bCustomerPhone" required placeholder="07XXXXXXXXX" dir="ltr">
+            </div>
+            <div class="form-group">
+                <label>اليوم والوقت المناسب *</label>
+                <input type="text" id="bTime" required placeholder="مثال: اليوم الساعة 4 عصراً">
+            </div>
+            <div class="form-group">
+                <label>وصف العطل أو العمل المطلوب *</label>
+                <textarea id="bIssue" rows="3" required placeholder="اشرح المشكلة باختصار..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-call" style="width:100%; padding:12px;">تأكيد الطلب وإرسال واتساب</button>
+        </form>
     </div>
-  </div>
+</div>
 
-  <!-- Modal: Pro Details & Reviews -->
-  <div id="detailsModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="detName">تفاصيل الحرفي</h2>
-        <button class="close-modal" onclick="closeModal('detailsModal')">✕</button>
-      </div>
-      <div id="detBody"></div>
-    </div>
-  </div>
-
-  <!-- Modal: Book Appointment -->
-  <div id="bookModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>📅 حجز موعد صيانة</h2>
-        <button class="close-modal" onclick="closeModal('bookModal')">✕</button>
-      </div>
-      <form onsubmit="submitBooking(event)">
-        <input type="hidden" id="bookProId" />
-        <p id="bookProTitle" style="font-weight:700; color:var(--primary-dark); margin-bottom:12px;"></p>
-        <div class="form-group">
-          <label>اسمك الكريم *</label>
-          <input type="text" id="bookUserName" required placeholder="اكتب اسمك" />
-        </div>
-        <div class="form-group">
-          <label>عنوانك (الحي وأقرب نقطة دالة) *</label>
-          <input type="text" id="bookAddress" required placeholder="مثال: حي الجمعية قرب جامع..." />
-        </div>
-        <div class="form-group">
-          <label>اليوم والوقت المناسب *</label>
-          <input type="text" id="bookTime" required placeholder="مثال: اليوم الساعة 5 عصراً" />
-        </div>
-        <div class="form-group">
-          <label>وصف العطل *</label>
-          <textarea id="bookIssue" rows="2" required placeholder="اشرح المشكلة باختصار..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-call" style="width:100%; padding:12px;">
-          تأكيد الحجز وإرسال واتساب
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const DB_URL = "https://shapakty-default-rtdb.firebaseio.com";
+<script>
+    const DB_URL = "https://shapakty-default-rtdb.firebaseio.com/workers";
     const ADMIN_PIN = "121994";
-
-    const DEFAULT_CATEGORIES = [
-      "الكل",
-      "كهربائيات",
-      "صحيات وسباكة",
-      "تبريد وتكييف",
-      "ستلايت وكاميرات",
-      "حدادة وألمنيوم",
-      "نجارة وأثاث",
-      "بناء ولبخ وصبغ"
-    ];
-
-    let professionals = [];
-    let selectedCategory = "الكل";
+    
+    let workers = [];
+    let favorites = JSON.parse(localStorage.getItem('hilla_favs') || '[]');
+    let bookings = JSON.parse(localStorage.getItem('hilla_bookings') || '[]');
+    let currentCategory = 'الكل';
     let onlyAvailable = false;
     let isAdmin = false;
-    let favorites = JSON.parse(localStorage.getItem("ibn_hilla_favs") || "[]");
-    let bookings = JSON.parse(localStorage.getItem("ibn_hilla_bookings") || "[]");
 
-    // Clean Netlify badge if any
-    function hideExternalBadges() {
-      document.querySelectorAll('a[href*="netlify"], div[class*="netlify"], iframe[src*="netlify"]').forEach(el => el.remove());
-    }
-    setInterval(hideExternalBadges, 1000);
+    const baseCategories = ['كهربائيات', 'صحيات وسباكة', 'تبريد وتكييف', 'ستلايت وكاميرات', 'حدادة وألمنيوم', 'نجارة وأثاث', 'بناء وصبغ'];
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3000);
-    }
-
-    // Fetch from Firebase Realtime Database
-    async function loadProfessionals() {
-      const dot = document.getElementById("syncDot");
-      const txt = document.getElementById("syncStatusText");
-      try {
-        const res = await fetch(`${DB_URL}/professionals.json`);
-        if (!res.ok) throw new Error("Network error");
-        const data = await res.json();
-        professionals = [];
-        if (data) {
-          Object.keys(data).forEach(key => {
-            if (data[key]) {
-              professionals.push({ id: key, ...data[key] });
+    async function loadWorkers() {
+        try {
+            const res = await fetch(`${DB_URL}.json`);
+            const data = await res.json();
+            workers = [];
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    workers.push({ id: key, ...data[key] });
+                });
             }
-          });
+            workers.reverse();
+            document.getElementById('loadingIndicator').style.display = 'none';
+            updateDynamicFilters();
+            renderWorkers();
+            renderFavs();
+        } catch (err) {
+            document.getElementById('loadingIndicator').innerText = "تعذر الاتصال بقاعدة البيانات، يرجى التحقق من الإنترنت.";
         }
-        professionals.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        dot.style.background = "#16a34a";
-        txt.textContent = "متصل بالسحابة (محدّث للجميع)";
-        updateAreaFilter();
-        renderCategories();
-        renderPros();
-        renderFavs();
-      } catch (err) {
-        dot.style.background = "#dc2626";
-        txt.textContent = "تعذر الاتصال بالسحابة - تحقق من الإنترنت";
-        renderPros();
-      }
     }
 
-    function updateAreaFilter() {
-      const select = document.getElementById("areaFilter");
-      const currentVal = select.value;
-      const areas = [...new Set(professionals.map(p => (p.area || "").trim()).filter(Boolean))];
-      select.innerHTML = `<option value="all">📍 كل أحياء الحلة (${areas.length})</option>`;
-      areas.forEach(area => {
-        const opt = document.createElement("option");
-        opt.value = area;
-        opt.textContent = area;
-        select.appendChild(opt);
-      });
-      if (areas.includes(currentVal)) select.value = currentVal;
+    function updateDynamicFilters() {
+        // Update areas
+        const areaSelect = document.getElementById('areaFilter');
+        const currentArea = areaSelect.value;
+        const areas = [...new Set(workers.map(w => w.area.trim()).filter(Boolean))];
+        areaSelect.innerHTML = '<option value="الكل">📍 جميع الأحياء والمناطق</option>';
+        areas.forEach(a => {
+            const opt = document.createElement('option');
+            opt.value = a;
+            opt.textContent = a;
+            areaSelect.appendChild(opt);
+        });
+        if (areas.includes(currentArea)) areaSelect.value = currentArea;
+
+        // Update custom categories in chip bar
+        const chipRow = document.getElementById('categoryChips');
+        const customCats = [...new Set(workers.map(w => w.category).filter(c => c && !baseCategories.includes(c)))];
+        document.querySelectorAll('.custom-cat-chip').forEach(el => el.remove());
+        customCats.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = 'chip custom-cat-chip' + (currentCategory === cat ? ' active' : '');
+            btn.textContent = '🔧 ' + cat;
+            btn.onclick = function() { setCategory(cat, this); };
+            chipRow.appendChild(btn);
+        });
     }
 
-    function renderCategories() {
-      const bar = document.getElementById("categoriesBar");
-      const customCats = professionals
-        .map(p => p.category)
-        .filter(c => c && !DEFAULT_CATEGORIES.includes(c));
-      const allCats = [...new Set([...DEFAULT_CATEGORIES, ...customCats])];
-
-      bar.innerHTML = allCats.map(cat => `
-        <button class="cat-chip ${selectedCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat.replace(/'/g, "\'")}')">
-          ${cat}
-        </button>
-      `).join("");
+    function setCategory(cat, btn) {
+        currentCategory = cat;
+        document.querySelectorAll('#categoryChips .chip:not(.avail-chip)').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderWorkers();
     }
 
-    function selectCategory(cat) {
-      selectedCategory = cat;
-      renderCategories();
-      renderPros();
+    function toggleAvailFilter(btn) {
+        onlyAvailable = !onlyAvailable;
+        btn.classList.toggle('active', onlyAvailable);
+        renderWorkers();
     }
 
-    function toggleAvailFilter() {
-      onlyAvailable = !onlyAvailable;
-      const btn = document.getElementById("availFilterBtn");
-      btn.classList.toggle("active", onlyAvailable);
-      renderPros();
+    function toggleCustomCategory() {
+        const val = document.getElementById('wCategory').value;
+        const grp = document.getElementById('customCategoryGroup');
+        const inp = document.getElementById('wCustomCategory');
+        if (val === 'اخرى') {
+            grp.style.display = 'block';
+            inp.required = true;
+        } else {
+            grp.style.display = 'none';
+            inp.required = false;
+        }
     }
 
-    function getAverageRating(pro) {
-      if (!pro.reviews) return null;
-      const list = Object.values(pro.reviews);
-      if (!list.length) return null;
-      const sum = list.reduce((acc, r) => acc + Number(r.rating || 5), 0);
-      return { avg: (sum / list.length).toFixed(1), count: list.length };
+    function getAvgRating(w) {
+        if (!w.reviews || !Array.isArray(w.reviews) || w.reviews.length === 0) return { avg: 0, count: 0 };
+        const sum = w.reviews.reduce((acc, r) => acc + Number(r.stars), 0);
+        return { avg: (sum / w.reviews.length).toFixed(1), count: w.reviews.length };
     }
 
-    function formatWhatsAppPhone(phone) {
-      let clean = (phone || "").replace(/[^0-9]/g, "");
-      if (clean.startsWith("07")) clean = "964" + clean.substring(1);
-      return clean;
-    }
+    function createWorkerCard(w) {
+        const isFav = favorites.includes(w.id);
+        const ratingInfo = getAvgRating(w);
+        const isAvail = w.available !== false;
+        const cleanPhone = w.phone.replace(/[^0-9]/g, '');
+        const waPhone = cleanPhone.startsWith('07') ? '964' + cleanPhone.substring(1) : cleanPhone;
 
-    function createProCardHTML(pro) {
-      const ratingInfo = getAverageRating(pro);
-      const isFav = favorites.includes(pro.id);
-      const waPhone = formatWhatsAppPhone(pro.phone);
-      const waMsg = encodeURIComponent(`السلام عليكم ${pro.name}، وجدت رقمك في تطبيق "ابن منطقتك" وأحتاج خدمة صيانة.`);
-      const isAvail = pro.available !== false;
-
-      return `
-        <div class="pro-card">
-          <div class="card-top">
-            <div class="pro-info">
-              <h3>${escapeHTML(pro.name)}</h3>
-              <span class="badge-cat">${escapeHTML(pro.category)}</span>
+        return `
+            <div class="card">
+                <div class="card-header">
+                    <div class="worker-info" onclick="openDetails('${w.id}')" style="cursor:pointer;">
+                        <h3>${escapeHtml(w.name)} <span class="verified-badge" title="مسجل في الدليل">✔️</span></h3>
+                        <div class="worker-meta">
+                            <span class="badge-cat">${escapeHtml(w.category)}</span>
+                            <span>📍 ${escapeHtml(w.area)}</span>
+                        </div>
+                    </div>
+                    <button class="status-btn ${isAvail ? 'status-avail' : 'status-busy'}" onclick="toggleWorkerStatus('${w.id}')" title="اضغط لتغيير الحالة">
+                        ${isAvail ? '🟢 متاح الآن ✎' : '🔴 مشغول ✎'}
+                    </button>
+                </div>
+                ${w.desc ? `<div class="worker-desc" onclick="openDetails('${w.id}')" style="cursor:pointer;">${escapeHtml(w.desc)}</div>` : ''}
+                <div class="worker-stats">
+                    <span class="rating-box" onclick="openDetails('${w.id}')" style="cursor:pointer;">
+                        ${ratingInfo.count > 0 ? `⭐ ${ratingInfo.avg} (${ratingInfo.count} تقييم)` : '⭐ جديد (أضف أول تقييم)'}
+                    </span>
+                    <span class="price-box">💵 ${w.price ? escapeHtml(w.price) : 'حسب الاتفاق'}</span>
+                </div>
+                <div class="card-actions">
+                    <a href="tel:${cleanPhone}" class="btn btn-call">📞 اتصال</a>
+                    <a href="https://wa.me/${waPhone}" target="_blank" class="btn btn-wa">💬 واتساب</a>
+                    <button class="btn btn-book" onclick="openBooking('${w.id}')">📅 حجز</button>
+                    <button class="btn btn-fav ${isFav ? 'active' : ''}" onclick="toggleFav('${w.id}')">${isFav ? '❤️' : '🤍'}</button>
+                </div>
+                ${isAdmin ? `<button class="btn btn-del" onclick="deleteWorker('${w.id}')">🗑️ حذف الحرفي (إدارة)</button>` : ''}
             </div>
-            <button
-              class="status-pill ${isAvail ? 'status-available' : 'status-busy'}"
-              onclick="openStatusModal('${pro.id}')"
-              title="اضغط لتحديث الحالة برمزك السري">
-              ${isAvail ? '🟢 متاح الآن ✎' : '🔴 مشغول حالياً ✎'}
-            </button>
-          </div>
-
-          <div class="pro-meta">
-            <span>📍 ${escapeHTML(pro.area)}</span>
-            <span>⭐ ${ratingInfo ? `${ratingInfo.avg} (${ratingInfo.count} تقييم)` : 'جديد'}</span>
-            ${pro.price ? `<span>💵 ${escapeHTML(pro.price)}</span>` : ''}
-          </div>
-
-          ${pro.desc ? `<div class="pro-desc">${escapeHTML(pro.desc)}</div>` : ''}
-
-          <div class="card-actions">
-            <a href="tel:${escapeHTML(pro.phone)}" class="btn btn-call">📞 اتصال</a>
-            <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-wa">💬 واتساب</a>
-            <button class="btn btn-more" onclick="openBookModal('${pro.id}')">📅 حجز</button>
-          </div>
-
-          <div class="card-secondary-actions">
-            <div style="display:flex; gap:12px;">
-              <button class="link-action" onclick="openDetailsModal('${pro.id}')">⭐ التقييمات والتفاصيل</button>
-              <button class="link-action" onclick="openStatusModal('${pro.id}')">🔄 تحديث الحالة</button>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              ${isAdmin ? `<button class="admin-delete-btn" onclick="deletePro('${pro.id}')">🗑️ حذف</button>` : ''}
-              <button class="fav-btn" onclick="toggleFav('${pro.id}')" title="إضافة للمفضلة">
-                ${isFav ? '❤️' : '🤍'}
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderPros() {
-      const container = document.getElementById("prosList");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const area = document.getElementById("areaFilter").value;
-
-      const filtered = professionals.filter(p => {
-        const matchCat = selectedCategory === "الكل" || p.category === selectedCategory;
-        const matchArea = area === "all" || (p.area || "").trim() === area;
-        const matchAvail = !onlyAvailable || p.available !== false;
-        const matchQuery = !q ||
-          (p.name || "").toLowerCase().includes(q) ||
-          (p.category || "").toLowerCase().includes(q) ||
-          (p.area || "").toLowerCase().includes(q) ||
-          (p.desc || "").toLowerCase().includes(q);
-        return matchCat && matchArea && matchAvail && matchQuery;
-      });
-
-      document.getElementById("resultsCount").textContent = `${filtered.length} حرفي`;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="emoji">🧰</div>
-            <h3>لا يوجد حرفيون مطابقون حالياً</h3>
-            <p>كن أول من يضيف حرفياً أو يسجل مهنته في منطقتك ليراه الجميع.</p>
-            <button class="btn btn-call" style="margin:0 auto; padding:10px 18px;" onclick="openAddProModal()">
-              + أضف حرفياً الآن
-            </button>
-          </div>
         `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(createProCardHTML).join("");
     }
 
-    function renderFavs() {
-      const container = document.getElementById("favsList");
-      const favPros = professionals.filter(p => favorites.includes(p.id));
-      if (favPros.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="emoji">🤍</div>
-            <h3>قائمة المفضلة فارغة</h3>
-            <p>اضغط على رمز القلب بجانب أي حرفي لحفظه والوصول إليه بسرعة.</p>
-          </div>
-        `;
-        return;
-      }
-      container.innerHTML = favPros.map(createProCardHTML).join("");
-    }
+    function renderWorkers() {
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        const area = document.getElementById('areaFilter').value;
+        const sort = document.getElementById('sortFilter').value;
+        const container = document.getElementById('workersList');
 
-    function toggleFav(id) {
-      if (favorites.includes(id)) {
-        favorites = favorites.filter(f => f !== id);
-        showToast("تمت الإزالة من المفضلة");
-      } else {
-        favorites.push(id);
-        showToast("تم الحفظ في المفضلة ❤️");
-      }
-      localStorage.setItem("ibn_hilla_favs", JSON.stringify(favorites));
-      renderPros();
-      renderFavs();
-    }
-
-    // Add New Professional
-    function openAddProModal() {
-      document.getElementById("addProForm").reset();
-      document.getElementById("customCategoryGroup").style.display = "none";
-      document.getElementById("addProModal").classList.add("open");
-    }
-
-    function handleCategoryChange() {
-      const val = document.getElementById("proCategory").value;
-      const customGroup = document.getElementById("customCategoryGroup");
-      const customInput = document.getElementById("customCategoryInput");
-      if (val === "اخرى") {
-        customGroup.style.display = "block";
-        customInput.required = true;
-      } else {
-        customGroup.style.display = "none";
-        customInput.required = false;
-      }
-    }
-
-    async function submitNewPro(e) {
-      e.preventDefault();
-      let category = document.getElementById("proCategory").value;
-      if (category === "اخرى") {
-        category = document.getElementById("customCategoryInput").value.trim();
-        if (!category) return;
-      }
-
-      const newPro = {
-        name: document.getElementById("proName").value.trim(),
-        category: category,
-        phone: document.getElementById("proPhone").value.trim(),
-        area: document.getElementById("proArea").value.trim(),
-        pin: document.getElementById("proPin").value.trim(),
-        price: document.getElementById("proPrice").value.trim(),
-        available: document.getElementById("proAvailable").value === "true",
-        desc: document.getElementById("proDesc").value.trim(),
-        createdAt: Date.now()
-      };
-
-      try {
-        const res = await fetch(`${DB_URL}/professionals.json`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(newPro)
+        let filtered = workers.filter(w => {
+            const matchCat = currentCategory === 'الكل' || w.category === currentCategory;
+            const matchArea = area === 'الكل' || w.area.trim() === area;
+            const matchAvail = !onlyAvailable || (w.available !== false);
+            const matchQ = !q || w.name.toLowerCase().includes(q) || w.category.toLowerCase().includes(q) || w.area.toLowerCase().includes(q) || (w.desc && w.desc.toLowerCase().includes(q));
+            return matchCat && matchArea && matchAvail && matchQ;
         });
-        if (!res.ok) throw new Error("Failed");
-        closeModal("addProModal");
-        showToast("✅ تم نشر الحرفي في الدليل بنجاح!");
-        await loadProfessionals();
-      } catch (err) {
-        alert("حدث خطأ أثناء الحفظ، تأكد من اتصال الإنترنت.");
-      }
+
+        if (sort === 'rating') {
+            filtered.sort((a, b) => getAvgRating(b).avg - getAvgRating(a).avg);
+        }
+
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div style="font-size:2.5rem;">🛠️</div>
+                    <h3>لا يوجد حرفيون مطابقون حالياً</h3>
+                    <p>كن أول من يضيف حرفياً أو يسجل مهنته في منطقتك ليراه الجميع.</p>
+                    <button class="btn btn-call" onclick="openModal('registerModal')">+ سجّل كحرفي الآن</button>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = filtered.map(createWorkerCard).join('');
     }
 
-    // Status Update Modal (Available / Busy)
-    function openStatusModal(proId) {
-      const pro = professionals.find(p => p.id === proId);
-      if (!pro) return;
-      const isAvail = pro.available !== false;
-      document.getElementById("statusProId").value = pro.id;
-      document.getElementById("statusModalProName").textContent = pro.name;
-      document.getElementById("statusModalCurrent").textContent =
-        `الحالة الحالية: ${isAvail ? '🟢 متاح الآن' : '🔴 مشغول حالياً'} — سيتم تبديلها إلى ${isAvail ? '🔴 مشغول' : '🟢 متاح الآن'}`;
-      document.getElementById("statusPinInput").value = "";
-      document.getElementById("statusModal").classList.add("open");
+    async function registerWorker(e) {
+        e.preventDefault();
+        let cat = document.getElementById('wCategory').value;
+        if (cat === 'اخرى') {
+            cat = document.getElementById('wCustomCategory').value.trim();
+        }
+        const newWorker = {
+            name: document.getElementById('wName').value.trim(),
+            category: cat,
+            phone: document.getElementById('wPhone').value.trim(),
+            area: document.getElementById('wArea').value.trim(),
+            price: document.getElementById('wPrice').value.trim(),
+            desc: document.getElementById('wDesc').value.trim(),
+            pin: document.getElementById('wPin').value.trim(),
+            available: true,
+            reviews: [],
+            createdAt: Date.now()
+        };
+
+        try {
+            await fetch(`${DB_URL}.json`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newWorker)
+            });
+            e.target.reset();
+            toggleCustomCategory();
+            closeModal('registerModal');
+            await loadWorkers();
+            alert('تم تسجيلك بنجاح! اسمك ظاهر الآن لجميع أهالي المنطقة.');
+        } catch (err) {
+            alert('حدث خطأ أثناء الحفظ، تأكد من اتصالك بالإنترنت.');
+        }
     }
 
-    async function confirmStatusChange(e) {
-      e.preventDefault();
-      const proId = document.getElementById("statusProId").value;
-      const enteredPin = document.getElementById("statusPinInput").value.trim();
-      const pro = professionals.find(p => p.id === proId);
-      if (!pro) return;
+    async function toggleWorkerStatus(id) {
+        const w = workers.find(item => item.id === id);
+        if (!w) return;
+        const cleanPhone = w.phone.replace(/[^0-9]/g, '');
+        const defaultPin = cleanPhone.slice(-4);
+        const enteredPin = prompt(`لتغيير حالة (${w.name}) بين متاح ومشغول، أدخل الرمز السري الخاص بالحرفي:`);
+        if (enteredPin === null) return;
 
-      const cleanPhone = (pro.phone || "").replace(/[^0-9]/g, "");
-      const fallbackPin = cleanPhone.slice(-4);
-      const validPin = pro.pin ? String(pro.pin) : fallbackPin;
-
-      if (enteredPin !== validPin && enteredPin !== ADMIN_PIN) {
-        alert("❌ الرمز السري غير صحيح!");
-        return;
-      }
-
-      const newStatus = !(pro.available !== false);
-      try {
-        const res = await fetch(`${DB_URL}/professionals/${proId}.json`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ available: newStatus })
-        });
-        if (!res.ok) throw new Error("Failed");
-        closeModal("statusModal");
-        showToast(newStatus ? "🟢 تم تحديث الحالة إلى: متاح الآن" : "🔴 تم تحديث الحالة إلى: مشغول حالياً");
-        await loadProfessionals();
-      } catch (err) {
-        alert("تعذر تحديث الحالة، حاول مرة أخرى.");
-      }
+        if (enteredPin === w.pin || enteredPin === defaultPin || enteredPin === ADMIN_PIN) {
+            const newStatus = w.available === false ? true : false;
+            try {
+                await fetch(`${DB_URL}/${id}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ available: newStatus })
+                });
+                w.available = newStatus;
+                renderWorkers();
+                renderFavs();
+            } catch (err) {
+                alert('تعذر تحديث الحالة، حاول مرة أخرى.');
+            }
+        } else {
+            alert('الرمز السري غير صحيح!');
+        }
     }
 
-    // Admin Mode & Delete
-    function toggleAdminMode() {
-      if (isAdmin) {
-        isAdmin = false;
-        document.getElementById("adminToggleBtn").classList.remove("active-admin");
-        document.getElementById("adminToggleBtn").textContent = "🔒";
-        showToast("تم الخروج من وضع الإدارة");
-        renderPros();
-        return;
-      }
-      const pin = prompt("أدخل الرمز السري للإدارة:");
-      if (pin === ADMIN_PIN) {
-        isAdmin = true;
-        document.getElementById("adminToggleBtn").classList.add("active-admin");
-        document.getElementById("adminToggleBtn").textContent = "🔓";
-        showToast("تم تفعيل وضع الإدارة بنجاح");
-        renderPros();
-      } else if (pin !== null) {
-        alert("الرمز السري غير صحيح");
-      }
-    }
+    function openDetails(id) {
+        const w = workers.find(item => item.id === id);
+        if (!w) return;
+        const ratingInfo = getAvgRating(w);
+        const reviews = w.reviews || [];
+        const isAvail = w.available !== false;
 
-    async function deletePro(proId) {
-      if (!isAdmin) return;
-      if (!confirm("هل أنت متأكد من حذف هذا الحرفي نهائياً من قاعدة البيانات؟")) return;
-      try {
-        await fetch(`${DB_URL}/professionals/${proId}.json`, { method: "DELETE" });
-        showToast("🗑️ تم حذف الحرفي نهائياً");
-        await loadProfessionals();
-      } catch (err) {
-        alert("حدث خطأ أثناء الحذف.");
-      }
-    }
-
-    // Details & Reviews
-    let currentReviewRating = 5;
-    function openDetailsModal(proId) {
-      const pro = professionals.find(p => p.id === proId);
-      if (!pro) return;
-      currentReviewRating = 5;
-      document.getElementById("detName").textContent = pro.name;
-
-      const reviewsList = pro.reviews ? Object.values(pro.reviews) : [];
-      const reviewsHTML = reviewsList.length
-        ? reviewsList.map(r => `
-            <div class="review-item">
-              <div class="review-top">
-                <span>${escapeHTML(r.author || "أحد سكان المنطقة")}</span>
-                <span>${"⭐".repeat(r.rating || 5)}</span>
-              </div>
-              <p style="font-size:0.84rem; color:#334155;">${escapeHTML(r.comment)}</p>
+        document.getElementById('detailsBody').innerHTML = `
+            <div class="modal-header">
+                <h3>${escapeHtml(w.name)} ✔️</h3>
+                <button class="close-btn" onclick="closeModal('detailsModal')">✕</button>
             </div>
-          `).join("")
-        : `<p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">لا توجد تقييمات بعد. كن أول من يقيّم عمله!</p>`;
-
-      document.getElementById("detBody").innerHTML = `
-        <div style="margin-bottom:14px;">
-          <p><strong>المهنة:</strong> ${escapeHTML(pro.category)}</p>
-          <p><strong>المنطقة:</strong> ${escapeHTML(pro.area)}</p>
-          <p><strong>الهاتف:</strong> <a href="tel:${escapeHTML(pro.phone)}">${escapeHTML(pro.phone)}</a></p>
-          ${pro.price ? `<p><strong>الكشفية:</strong> ${escapeHTML(pro.price)}</p>` : ''}
-          ${pro.desc ? `<p style="margin-top:6px; color:#334155;">${escapeHTML(pro.desc)}</p>` : ''}
-        </div>
-
-        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
-        <h3 style="font-size:0.95rem; margin-bottom:8px;">⭐ آراء أهالي المنطقة (${reviewsList.length})</h3>
-        ${reviewsHTML}
-
-        <form onsubmit="submitReview(event, '${pro.id}')" style="margin-top:14px; background:#f8fafc; padding:12px; border-radius:14px;">
-          <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:6px;">أضف تقييمك:</label>
-          <div class="stars-select" id="starsSelect">
-            ${[1,2,3,4,5].map(n => `<span class="star-opt selected" onclick="setStar(${n})">⭐</span>`).join("")}
-          </div>
-          <div class="form-group">
-            <input type="text" id="revAuthor" placeholder="اسمك (اختياري)" />
-          </div>
-          <div class="form-group">
-            <textarea id="revComment" rows="2" required placeholder="اكتب تجربتك مع الحرفي..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-call" style="width:100%;">إرسال التقييم</button>
-        </form>
-      `;
-
-      document.getElementById("detailsModal").classList.add("open");
+            <p style="margin-bottom:8px;"><strong>المهنة:</strong> ${escapeHtml(w.category)} | <strong>المنطقة:</strong> ${escapeHtml(w.area)}</p>
+            <p style="margin-bottom:8px;"><strong>الكشفية:</strong> ${w.price ? escapeHtml(w.price) : 'حسب الاتفاق'}</p>
+            <p style="margin-bottom:12px;"><strong>الحالة:</strong> ${isAvail ? '🟢 متاح للعمل الآن' : '🔴 مشغول حالياً'} 
+                <button onclick="closeModal('detailsModal'); toggleWorkerStatus('${w.id}')" style="margin-right:8px; padding:3px 8px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer; font-size:0.8rem;">🔄 تحديث الحالة</button>
+            </p>
+            ${w.desc ? `<div class="worker-desc">${escapeHtml(w.desc)}</div>` : ''}
+            
+            <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+            <h4 style="margin-bottom:10px;">⭐ التقييمات (${ratingInfo.count})</h4>
+            <div style="max-height:160px; overflow-y:auto; margin-bottom:12px;">
+                ${reviews.length === 0 ? '<p style="color:var(--text-muted); font-size:0.85rem;">لا توجد تقييمات بعد. شارك تجربتك!</p>' : 
+                    reviews.map(r => `<div class="review-item"><strong>${'⭐'.repeat(r.stars)}</strong> - ${escapeHtml(r.comment)}</div>`).join('')}
+            </div>
+            <form onsubmit="addReview(event, '${w.id}')">
+                <div class="form-group">
+                    <label>أضف تقييمك</label>
+                    <select id="revStars">
+                        <option value="5">⭐⭐⭐⭐⭐ ممتاز جداً</option>
+                        <option value="4">⭐⭐⭐⭐ جيد جداً</option>
+                        <option value="3">⭐⭐⭐ جيد</option>
+                        <option value="2">⭐⭐ مقبول</option>
+                        <option value="1">⭐ ضعيف</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="revComment" required placeholder="اكتب رأيك بأمانة وجودة العمل...">
+                </div>
+                <button type="submit" class="btn btn-call" style="width:100%;">إرسال التقييم</button>
+            </form>
+        `;
+        openModal('detailsModal');
     }
 
-    function setStar(n) {
-      currentReviewRating = n;
-      document.querySelectorAll("#starsSelect .star-opt").forEach((el, idx) => {
-        el.classList.toggle("selected", idx < n);
-      });
+    async function addReview(e, id) {
+        e.preventDefault();
+        const w = workers.find(item => item.id === id);
+        if (!w) return;
+        const stars = Number(document.getElementById('revStars').value);
+        const comment = document.getElementById('revComment').value.trim();
+        const updatedReviews = [...(w.reviews || []), { stars, comment, date: Date.now() }];
+
+        try {
+            await fetch(`${DB_URL}/${id}.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reviews: updatedReviews })
+            });
+            w.reviews = updatedReviews;
+            openDetails(id);
+            renderWorkers();
+        } catch (err) {
+            alert('تعذر حفظ التقييم.');
+        }
     }
 
-    async function submitReview(e, proId) {
-      e.preventDefault();
-      const review = {
-        author: document.getElementById("revAuthor").value.trim() || "من أهالي المنطقة",
-        rating: currentReviewRating,
-        comment: document.getElementById("revComment").value.trim(),
-        createdAt: Date.now()
-      };
-      try {
-        await fetch(`${DB_URL}/professionals/${proId}/reviews.json`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(review)
-        });
-        showToast("⭐ شكراً! تم نشر تقييمك للجميع");
-        await loadProfessionals();
-        openDetailsModal(proId);
-      } catch (err) {
-        alert("تعذر إرسال التقييم.");
-      }
-    }
-
-    // Bookings
-    function openBookModal(proId) {
-      const pro = professionals.find(p => p.id === proId);
-      if (!pro) return;
-      document.getElementById("bookProId").value = pro.id;
-      document.getElementById("bookProTitle").textContent = `حجز مع: ${pro.name} (${pro.category})`;
-      document.getElementById("bookModal").classList.add("open");
+    function openBooking(id) {
+        document.getElementById('bookWorkerId').value = id;
+        openModal('bookModal');
     }
 
     function submitBooking(e) {
-      e.preventDefault();
-      const proId = document.getElementById("bookProId").value;
-      const pro = professionals.find(p => p.id === proId);
-      if (!pro) return;
+        e.preventDefault();
+        const id = document.getElementById('bookWorkerId').value;
+        const w = workers.find(item => item.id === id);
+        if (!w) return;
 
-      const booking = {
-        id: Date.now().toString(),
-        proId: pro.id,
-        proName: pro.name,
-        proPhone: pro.phone,
-        category: pro.category,
-        userName: document.getElementById("bookUserName").value.trim(),
-        address: document.getElementById("bookAddress").value.trim(),
-        time: document.getElementById("bookTime").value.trim(),
-        issue: document.getElementById("bookIssue").value.trim()
-      };
+        const cName = document.getElementById('bCustomerName').value.trim();
+        const cPhone = document.getElementById('bCustomerPhone').value.trim();
+        const bTime = document.getElementById('bTime').value.trim();
+        const bIssue = document.getElementById('bIssue').value.trim();
 
-      bookings.unshift(booking);
-      localStorage.setItem("ibn_hilla_bookings", JSON.stringify(bookings));
-      closeModal("bookModal");
-      renderBookings();
-      showToast("✅ تم حفظ الحجز! جاري فتح واتساب...");
+        const booking = {
+            id: Date.now().toString(),
+            workerName: w.name,
+            workerCategory: w.category,
+            workerPhone: w.phone,
+            time: bTime,
+            issue: bIssue
+        };
+        bookings.unshift(booking);
+        localStorage.setItem('hilla_bookings', JSON.stringify(bookings));
+        renderBookings();
+        closeModal('bookModal');
+        e.target.reset();
 
-      const waPhone = formatWhatsAppPhone(pro.phone);
-      const text = encodeURIComponent(
-        `السلام عليكم ${pro.name}، طلب حجز صيانة عبر تطبيق "ابن منطقتك":
-` +
-        `• الاسم: ${booking.userName}
-` +
-        `• العنوان: ${booking.address}
-` +
-        `• الموعد: ${booking.time}
-` +
-        `• العطل: ${booking.issue}`
-      );
-      window.open(`https://wa.me/${waPhone}?text=${text}`, "_blank");
+        const cleanPhone = w.phone.replace(/[^0-9]/g, '');
+        const waPhone = cleanPhone.startsWith('07') ? '964' + cleanPhone.substring(1) : cleanPhone;
+        const msg = encodeURIComponent(`مرحباً ${w.name}، أرغب بحجز موعد صيانة عبر تطبيق ابن منطقتك:\n- الاسم: ${cName}\n- الهاتف: ${cPhone}\n- الوقت المناسب: ${bTime}\n- تفاصيل العطل: ${bIssue}`);
+        window.open(`https://wa.me/${waPhone}?text=${msg}`, '_blank');
     }
 
     function renderBookings() {
-      const container = document.getElementById("bookingsList");
-      const badge = document.getElementById("bookingBadge");
-      if (bookings.length > 0) {
-        badge.style.display = "inline-block";
-        badge.textContent = bookings.length;
-      } else {
-        badge.style.display = "none";
-      }
-
-      if (bookings.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="emoji">📅</div>
-            <h3>لا توجد حجوزات حالياً</h3>
-            <p>يمكنك حجز موعد صيانة مع أي حرفي من الدليل.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = bookings.map(b => `
-        <div class="booking-card">
-          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-            <strong>${escapeHTML(b.proName)} (${escapeHTML(b.category)})</strong>
-            <button onclick="cancelBooking('${b.id}')" style="background:none; border:none; color:var(--danger); font-size:0.8rem; cursor:pointer;">إلغاء</button>
-          </div>
-          <p style="font-size:0.84rem; color:#334155;">📍 ${escapeHTML(b.address)}</p>
-          <p style="font-size:0.84rem; color:#334155;">⏰ ${escapeHTML(b.time)}</p>
-          <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">🔧 ${escapeHTML(b.issue)}</p>
-        </div>
-      `).join("");
+        const container = document.getElementById('bookingsList');
+        if (bookings.length === 0) {
+            container.innerHTML = `<div class="empty-state"><p>لم تقم بأي حجوزات صيانة بعد.</p></div>`;
+            return;
+        }
+        container.innerHTML = bookings.map(b => `
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>${escapeHtml(b.workerName)}</h3>
+                        <span class="badge-cat">${escapeHtml(b.workerCategory)}</span>
+                    </div>
+                    <button onclick="cancelBooking('${b.id}')" style="background:#fee2e2; color:#dc2626; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; font-size:0.8rem;">إلغاء</button>
+                </div>
+                <p style="font-size:0.85rem; margin-top:8px;"><strong>⏰ الموعد:</strong> ${escapeHtml(b.time)}</p>
+                <p style="font-size:0.85rem; margin-top:4px;"><strong>📝 المشكلة:</strong> ${escapeHtml(b.issue)}</p>
+            </div>
+        `).join('');
     }
 
     function cancelBooking(id) {
-      bookings = bookings.filter(b => b.id !== id);
-      localStorage.setItem("ibn_hilla_bookings", JSON.stringify(bookings));
-      renderBookings();
-      showToast("تم إلغاء الحجز");
+        bookings = bookings.filter(b => b.id !== id);
+        localStorage.setItem('hilla_bookings', JSON.stringify(bookings));
+        renderBookings();
     }
 
-    function switchTab(tab) {
-      document.getElementById("tab-home").style.display = tab === "home" ? "block" : "none";
-      document.getElementById("tab-favs").style.display = tab === "favs" ? "block" : "none";
-      document.getElementById("tab-bookings").style.display = tab === "bookings" ? "block" : "none";
-
-      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      document.getElementById(`nav-${tab}`).classList.add("active");
+    function toggleFav(id) {
+        if (favorites.includes(id)) {
+            favorites = favorites.filter(f => f !== id);
+        } else {
+            favorites.push(id);
+        }
+        localStorage.setItem('hilla_favs', JSON.stringify(favorites));
+        renderWorkers();
+        renderFavs();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
+    function renderFavs() {
+        const container = document.getElementById('favsList');
+        const favWorkers = workers.filter(w => favorites.includes(w.id));
+        if (favWorkers.length === 0) {
+            container.innerHTML = `<div class="empty-state"><p>قائمة المفضلة فارغة. اضغط على ❤️ لحفظ أي حرفي.</p></div>`;
+            return;
+        }
+        container.innerHTML = favWorkers.map(createWorkerCard).join('');
     }
 
-    function escapeHTML(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function toggleAdmin() {
+        if (isAdmin) {
+            isAdmin = false;
+            document.getElementById('adminBtn').classList.remove('admin-active');
+            document.getElementById('adminBtn').textContent = '🔒';
+            renderWorkers();
+            return;
+        }
+        const pin = prompt("أدخل الرمز السري للإدارة:");
+        if (pin === ADMIN_PIN) {
+            isAdmin = true;
+            document.getElementById('adminBtn').classList.add('admin-active');
+            document.getElementById('adminBtn').textContent = '🔓 إدارة';
+            renderWorkers();
+            alert("تم تفعيل وضع الإدارة بنجاح.");
+        } else if (pin !== null) {
+            alert("الرمز السري غير صحيح.");
+        }
     }
 
-    // Init
-    renderCategories();
+    async function deleteWorker(id) {
+        if (!isAdmin) return;
+        if (!confirm("هل أنت متأكد من حذف هذا الحرفي نهائياً؟")) return;
+        try {
+            await fetch(`${DB_URL}/${id}.json`, { method: 'DELETE' });
+            await loadWorkers();
+        } catch (err) {
+            alert("حدث خطأ أثناء الحذف.");
+        }
+    }
+
+    function switchTab(tab, btn) {
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        btn.classList.add('active');
+        if (tab === 'favs') renderFavs();
+        if (tab === 'bookings') renderBookings();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    loadWorkers();
     renderBookings();
-    loadProfessionals();
-  </script>
+</script>
 </body>
 </html>
